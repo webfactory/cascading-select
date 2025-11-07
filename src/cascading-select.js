@@ -1,3 +1,34 @@
+/**
+ * Web Component for interdependent select form elements, where the available options in a dependent selection list are based on the selection in a parent or control list.
+ *
+ * Use it like this:
+ * ```html
+ * <cascading-select>
+ *    <fieldset>
+ *        <legend>Where do you want to go bouldering?</legend>
+ *        <label for="city">City</label>
+ *        <select id="city" name="city" data-dependent-id="gym">
+ *            <option value="">Please choose a city</option>
+ *            <option
+ *                value="1"
+ *                data-dependent-options='[
+ *                    { "value": "", "label": "Please choose a gym" },
+ *                    { "value": "d11", "label": "Boulders Habitat Bonn" },
+ *                    { "value": "d12", "label": "Boulders Habitat Beuel" }
+ *                ]'
+ *            >
+ *        </select>
+ *        <label for="gym">Gym</label>
+ *        <select id="gym">
+ *            <option value="">Please choose a gym</option>
+ *        </select>
+ *    </fieldset>
+ * </cascading-select>
+ * ```
+ *
+ * @attr {boolean} always-show-dependent - Controls whether the dependent select should be shown in a disabled state if the parent choice has no child options
+ * @reference Documentation https://github.com/webfactory/cascading-select/blob/main/README.md
+ */
 class CascadingSelect extends HTMLElement {
         static get observedAttributes() {
             return ["always-show-dependent"];
@@ -6,6 +37,7 @@ class CascadingSelect extends HTMLElement {
     constructor() {
         super();
 
+        /** @internal */
         this.alwaysShowDependent = this.hasAttribute('always-show-dependent');
     }
 
@@ -17,6 +49,7 @@ class CascadingSelect extends HTMLElement {
         this.parentSelect.removeEventListener('change', this.updateDependentSelect);
     }
 
+    /** @internal */
     _connect() {
         if (this.children.length) {
             this._init();
@@ -28,6 +61,7 @@ class CascadingSelect extends HTMLElement {
         this._observer.observe(this, { childList: true });
     }
 
+    /** @internal */
     _init() {
         if (this.initialized) {
             return;
@@ -46,6 +80,7 @@ class CascadingSelect extends HTMLElement {
         this.initialized = true;
     }
 
+    /** @internal */
     updateDependentSelect() {
         const selectedParentOption = this.parentSelect.options[this.parentSelect.selectedIndex];
         const selectedParentOptionDependents = selectedParentOption.dataset.dependentOptions;
@@ -83,6 +118,7 @@ class CascadingSelect extends HTMLElement {
         }
     }
 
+    /** @internal */
     setInactiveDependentVisibility() {
         if (this.alwaysShowDependent) {
             this.disableDependent();
@@ -92,19 +128,23 @@ class CascadingSelect extends HTMLElement {
         }
     }
 
+    /** @internal */
     enableDependent() {
         this.dependentSelect.removeAttribute("aria-disabled");
     }
 
+    /** @internal */
     disableDependent() {
         this.dependentSelect.setAttribute("aria-disabled", "true");
     }
 
+    /** @internal */
     showDependent() {
         this.dependentLabel.removeAttribute("hidden");
         this.dependentSelect.removeAttribute("hidden");
     }
 
+    /** @internal */
     hideDependent() {
         this.dependentLabel.setAttribute("hidden", "hidden");
         this.dependentSelect.setAttribute("hidden", "hidden");
