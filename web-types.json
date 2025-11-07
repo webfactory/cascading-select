@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
+  "name": "@webfactoryde/cascading-select",
+  "version": "0.1.4",
+  "description-markup": "markdown",
+  "contributions": {
+    "html": {
+      "elements": [
+        {
+          "name": "cascading-select",
+          "description": "Web Component for interdependent select form elements, where the available options in a dependent selection list are based on the selection in a parent or control list.\n\nUse it like this:\n```html\n<cascading-select>\n   <fieldset>\n       <legend>Where do you want to go bouldering?</legend>\n       <label for=\"city\">City</label>\n       <select id=\"city\" name=\"city\" data-dependent-id=\"gym\">\n           <option value=\"\">Please choose a city</option>\n           <option\n               value=\"1\"\n               data-dependent-options='[\n                   { \"value\": \"\", \"label\": \"Please choose a gym\" },\n                   { \"value\": \"d11\", \"label\": \"Boulders Habitat Bonn\" },\n                   { \"value\": \"d12\", \"label\": \"Boulders Habitat Beuel\" }\n               ]'\n           >\n       </select>\n       <label for=\"gym\">Gym</label>\n       <select id=\"gym\">\n           <option value=\"\">Please choose a gym</option>\n       </select>\n   </fieldset>\n</cascading-select>\n```\n---\n",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "always-show-dependent",
+              "description": "Controls whether the dependent select should be shown in a disabled state if the parent choice has no child options",
+              "value": { "type": "boolean" }
+            }
+          ],
+          "events": [],
+          "js": { "properties": [], "events": [] }
+        }
+      ]
+    },
+    "css": {
+      "properties": [],
+      "pseudo-elements": []
+    }
+  }
+}

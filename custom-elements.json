@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/cascading-select.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Web Component for interdependent select form elements, where the available options in a dependent selection list are based on the selection in a parent or control list.\n\nUse it like this:\n```html\n<cascading-select>\n   <fieldset>\n       <legend>Where do you want to go bouldering?</legend>\n       <label for=\"city\">City</label>\n       <select id=\"city\" name=\"city\" data-dependent-id=\"gym\">\n           <option value=\"\">Please choose a city</option>\n           <option\n               value=\"1\"\n               data-dependent-options='[\n                   { \"value\": \"\", \"label\": \"Please choose a gym\" },\n                   { \"value\": \"d11\", \"label\": \"Boulders Habitat Bonn\" },\n                   { \"value\": \"d12\", \"label\": \"Boulders Habitat Beuel\" }\n               ]'\n           >\n       </select>\n       <label for=\"gym\">Gym</label>\n       <select id=\"gym\">\n           <option value=\"\">Please choose a gym</option>\n       </select>\n   </fieldset>\n</cascading-select>\n```",
+          "name": "CascadingSelect",
+          "attributes": [
+            {
+              "name": "always-show-dependent",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Controls whether the dependent select should be shown in a disabled state if the parent choice has no child options"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "cascading-select",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "cascading-select",
+          "declaration": {
+            "name": "CascadingSelect",
+            "module": "src/cascading-select.js"
+          }
+        }
+      ]
+    }
+  ]
+}
